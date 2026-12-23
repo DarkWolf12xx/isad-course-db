@@ -1,0 +1,635 @@
+Table achievements {
+  id integer [pk, not null]
+  owner_id integer [not null]
+  hackathon_id integer
+  title text [not null]
+  github_url text [not null]
+  contribution text [not null]
+  certificate_file_id uuid
+  result text [not null]
+  created_at timestamptz [not null]
+}
+
+Table application_events {
+  id bigint [pk, not null]
+  application_id integer [not null]
+  actor_id integer [not null]
+  status text [not null]
+  created_at timestamptz [not null]
+}
+
+Table applications {
+  id integer [pk, not null]
+  role_id integer [not null]
+  user_id integer [not null]
+  message text [not null]
+  status text [not null]
+  resume_file_id uuid
+  profile_snapshot jsonb
+}
+
+Table assessment_history {
+  id bigint [pk, not null]
+  assessment_id integer [not null]
+  student_id integer [not null]
+  actor_id integer [not null]
+  action text [not null]
+  snapshot jsonb [not null]
+  created_at timestamptz [not null]
+}
+
+Table assessment_results {
+  assessment_id integer [not null]
+  student_id integer [not null]
+  answer text [not null]
+  url text [not null]
+  submitted_at timestamptz
+  decision text [not null]
+  points numeric(8,2)
+  grade smallint
+  feedback text [not null]
+  reviewed_by integer
+  reviewed_at timestamptz
+  version integer [not null]
+  contest_participant_id text
+  contest_participant_name text
+  indexes {
+    (assessment_id, student_id) [pk]
+  }
+}
+
+Table assessments {
+  id integer [pk, not null]
+  offering_id integer [not null]
+  kind text [not null]
+  title text [not null]
+  description text [not null]
+  due_at timestamptz [not null]
+  max_points numeric(8,2) [not null]
+  homework_id integer [unique]
+  event_id integer [unique]
+  created_by integer [not null]
+  created_at timestamptz [not null]
+  submission_format text [not null]
+  contest_url text [not null]
+}
+
+Table attendance {
+  session_id integer [not null]
+  student_id integer [not null]
+  status text [not null]
+  updated_by integer [not null]
+  updated_at timestamptz [not null]
+  reason text
+  indexes {
+    (session_id, student_id) [pk]
+  }
+}
+
+Table attendance_exports {
+  id bigint [pk, not null]
+  user_id integer [not null]
+  offering_id integer [not null]
+  from_date date [not null]
+  to_date date [not null]
+  created_at timestamptz [not null]
+}
+
+Table attendance_history {
+  id bigint [pk, not null]
+  session_id integer [not null]
+  student_id integer [not null]
+  status text [not null]
+  changed_by integer [not null]
+  reason text
+  changed_at timestamptz [not null]
+}
+
+Table audit_events {
+  id bigint [pk, not null]
+  actor_id integer
+  object_type text [not null]
+  object_id integer
+  action text [not null]
+  detail jsonb [not null]
+  created_at timestamptz [not null]
+}
+
+Table calendar_events {
+  id integer [pk, not null]
+  offering_id integer [not null]
+  session_id integer
+  kind text [not null]
+  title text [not null]
+  description text [not null]
+  topics text [not null]
+  event_date date [not null]
+  starts_at timestamptz
+  url text [not null]
+  status text [not null]
+  created_by integer [not null]
+  source_key text [unique]
+  created_at timestamptz [not null]
+}
+
+Table cancellation_requests {
+  session_id integer [pk, not null]
+  actor_id integer
+  request_key text [not null]
+  replacement_id integer
+}
+
+Table contacts {
+  id integer [pk, not null]
+  name text [not null]
+  position text [not null]
+  email text [not null]
+  verified_at date [not null]
+  telegram text [not null]
+  user_id integer
+  phone text [not null]
+}
+
+Table courses {
+  id integer [pk, not null]
+  title text [unique, not null]
+}
+
+Table coursework {
+  event_id integer [pk, not null]
+  requirements_file_id uuid [not null]
+}
+
+Table credit_history {
+  id bigint [pk, not null]
+  request_id integer
+  actor_id integer
+  status text [not null]
+  snapshot jsonb [not null]
+  created_at timestamptz
+}
+
+Table credit_requests {
+  id integer [pk, not null]
+  student_id integer [not null]
+  offering_id integer [not null]
+  achievement_id integer
+  hackathon_id integer [not null]
+  snapshot jsonb [not null]
+  requested_scope text [not null]
+  status text [not null]
+  decision_scope text
+  comment text [not null]
+  version integer [not null]
+  reviewed_by integer
+  reviewed_at timestamptz
+  created_at timestamptz [not null]
+}
+
+Table debt_events {
+  id bigint [pk, not null]
+  debt_id integer [not null]
+  actor_id integer [not null]
+  event text [not null]
+  note text [not null]
+  created_at timestamptz [not null]
+}
+
+Table debts {
+  id integer [pk, not null]
+  student_id integer [not null]
+  offering_id integer [not null]
+  reason text [not null]
+  source text [not null]
+  created_by integer [not null]
+  created_at timestamptz [not null]
+  closed boolean [not null]
+  assessment_id integer
+}
+
+Table event_progress {
+  event_id integer [not null]
+  user_id integer [not null]
+  done boolean [not null]
+  indexes {
+    (event_id, user_id) [pk]
+  }
+}
+
+Table group_curators {
+  group_id integer [pk, not null]
+  curator_id integer [not null]
+  assigned_by integer [not null]
+  assigned_at timestamptz [not null]
+}
+
+Table groups {
+  id integer [pk, not null]
+  name text [unique, not null]
+}
+
+Table hackathons {
+  id integer [pk, not null]
+  title text [not null]
+  description text [not null]
+  organizer text [not null]
+  starts_on date
+  ends_on date
+  source_url text [not null]
+  is_demo boolean [not null]
+  created_by integer
+  cover_data bytea
+  cover_mime text
+}
+
+Table headman_assignments {
+  id integer [pk, not null]
+  user_id integer [not null]
+  group_id integer [not null]
+  starts_on date [not null]
+  ends_on date
+}
+
+Table homework {
+  id integer [pk, not null]
+  session_id integer [not null]
+  title text [not null]
+  description text [not null]
+  due_at timestamptz [not null]
+}
+
+Table homework_done {
+  homework_id integer [not null]
+  user_id integer [not null]
+  indexes {
+    (homework_id, user_id) [pk]
+  }
+}
+
+Table homework_versions {
+  id bigint [pk, not null]
+  homework_id integer [not null]
+  snapshot jsonb [not null]
+  changed_by integer [not null]
+  changed_at timestamptz [not null]
+}
+
+Table import_batches {
+  key text [pk, not null]
+  created_at timestamptz [not null]
+  detail jsonb [not null]
+}
+
+Table login_sessions {
+  token_hash text [pk, not null]
+  user_id integer [not null]
+  expires_at timestamptz [not null]
+}
+
+Table material_history {
+  id bigint [pk, not null]
+  material_id integer [not null]
+  version integer [not null]
+  title text [not null]
+  url text [not null]
+  changed_by integer [not null]
+  created_at timestamptz [not null]
+  snapshot jsonb
+}
+
+Table material_version_files {
+  material_history_id bigint [not null]
+  file_id uuid [not null]
+  indexes {
+    (material_history_id, file_id) [pk]
+  }
+}
+
+Table materials {
+  id integer [pk, not null]
+  offering_id integer [not null]
+  title text [not null]
+  url text [not null]
+  version integer [not null]
+  updated_at timestamptz [not null]
+  kind text [not null]
+  topic text [not null]
+  author text [not null]
+  lesson_no integer
+  published boolean [not null]
+  source_date date
+  import_key text [unique]
+  description text [not null]
+}
+
+Table meeting_links {
+  offering_id integer [not null]
+  weekday integer [not null]
+  url text [not null]
+  provider text [not null]
+  recordings_at_same_url boolean [not null]
+  indexes {
+    (offering_id, weekday) [pk]
+  }
+}
+
+Table memberships {
+  user_id integer [not null]
+  group_id integer [not null]
+  starts_on date [not null]
+  ends_on date
+  indexes {
+    (user_id, group_id, starts_on) [pk]
+  }
+}
+
+Table notifications {
+  id bigint [pk, not null]
+  recipient_id integer [not null]
+  event_key text [not null]
+  title text [not null]
+  message text [not null]
+  target_page text [not null]
+  target_id integer
+  created_at timestamptz [not null]
+  read_at timestamptz
+}
+
+Table offering_groups {
+  offering_id integer [not null]
+  group_id integer [not null]
+  indexes {
+    (offering_id, group_id) [pk]
+  }
+}
+
+Table offerings {
+  id integer [pk, not null]
+  course_id integer [not null]
+  teacher_id integer [not null]
+  group_id integer [not null]
+  semester text [not null]
+  current_meeting_url text
+  provider text [not null]
+  assessment_type text
+  completion_conditions text [not null]
+}
+
+Table project_interests {
+  user_id integer [pk, not null]
+  topics text[] [not null]
+  roles text[] [not null]
+  enabled boolean [not null]
+  updated_at timestamptz [not null]
+}
+
+Table project_members {
+  project_id integer [not null]
+  user_id integer [not null]
+  role_id integer [not null]
+  indexes {
+    (project_id, user_id) [pk]
+  }
+}
+
+Table project_roles {
+  id integer [pk, not null]
+  project_id integer [not null]
+  title text [not null]
+  skills text [not null]
+  capacity integer [not null]
+}
+
+Table projects {
+  id integer [pk, not null]
+  owner_id integer [not null]
+  title text [not null]
+  description text [not null]
+  created_at timestamptz [not null]
+}
+
+Table retake_eligibility {
+  retake_id integer [not null]
+  debt_id integer [not null]
+  indexes {
+    (retake_id, debt_id) [pk]
+  }
+}
+
+Table retake_registrations {
+  retake_id integer [not null]
+  debt_id integer [not null]
+  result text
+  registered_at timestamptz [not null]
+  registered_by integer
+  registration_method text [not null]
+  indexes {
+    (retake_id, debt_id) [pk]
+  }
+}
+
+Table retakes {
+  id integer [pk, not null]
+  offering_id integer [not null]
+  starts_at timestamptz [not null]
+  room text [not null]
+  capacity integer [not null]
+  kind text [not null]
+  status text [not null]
+  change_reason text [not null]
+  previous_starts_at timestamptz
+  revision integer [not null]
+  reserve_of integer
+}
+
+Table schedule_calendar_config {
+  id boolean [pk, not null]
+  anchor_monday date [not null]
+  anchor_week text [not null]
+  updated_by integer [not null]
+  updated_at timestamptz [not null]
+}
+
+Table schedule_imports {
+  id bigint [pk, not null]
+  checksum text [not null]
+  entries jsonb [not null]
+  source_url text [not null]
+  created_by integer [not null]
+  created_at timestamptz [not null]
+  published_at timestamptz
+  effective_from date
+}
+
+Table schema_migrations {
+  name text [pk, not null]
+  applied_at timestamptz [not null]
+}
+
+Table sessions {
+  id integer [pk, not null]
+  offering_id integer [not null]
+  title text [not null]
+  starts_at timestamptz [not null]
+  room text
+  cancelled boolean [not null]
+  meeting_url text
+  recording_url text
+  cancellation_reason text
+  cancelled_by integer
+  cancelled_at timestamptz
+  original_starts_at timestamptz
+  rescheduled_at timestamptz
+  rescheduled_by integer
+  reschedule_reason text
+  schedule_slot_key text
+  schedule_audience jsonb
+}
+
+Table skills {
+  id integer [pk, not null]
+  name text [unique, not null]
+}
+
+Table stored_files {
+  id uuid [pk, not null]
+  owner_id integer [not null]
+  material_id integer
+  original_name text [not null]
+  storage_name text [unique, not null]
+  mime text [not null]
+  size bigint [not null]
+  checksum text [not null]
+  page_count integer
+  status text [not null]
+  error text
+  created_at timestamptz [not null]
+  purpose text [not null]
+  archived boolean [not null]
+}
+
+Table user_profiles {
+  user_id integer [pk, not null]
+  bio text [not null]
+  resume_file_id uuid
+  subgroup smallint [not null]
+  avatar_data bytea
+  avatar_mime text
+}
+
+Table user_skills {
+  user_id integer [not null]
+  skill_id integer [not null]
+  indexes {
+    (user_id, skill_id) [pk]
+  }
+}
+
+Table users {
+  id integer [pk, not null]
+  name text [not null]
+  email text [unique, not null]
+  password_hash text [not null]
+  role text [not null]
+  disabled_at timestamptz
+}
+
+Ref: stored_files.id < achievements.certificate_file_id
+Ref: hackathons.id < achievements.hackathon_id
+Ref: users.id < achievements.owner_id
+Ref: users.id < application_events.actor_id
+Ref: applications.id < application_events.application_id
+Ref: stored_files.id < applications.resume_file_id
+Ref: project_roles.id < applications.role_id
+Ref: users.id < applications.user_id
+Ref: users.id < assessment_history.actor_id
+Ref: assessments.id < assessment_history.assessment_id
+Ref: users.id < assessment_history.student_id
+Ref: assessments.id < assessment_results.assessment_id
+Ref: users.id < assessment_results.reviewed_by
+Ref: users.id < assessment_results.student_id
+Ref: users.id < assessments.created_by
+Ref: calendar_events.id - assessments.event_id
+Ref: homework.id - assessments.homework_id
+Ref: offerings.id < assessments.offering_id
+Ref: sessions.id < attendance.session_id
+Ref: users.id < attendance.student_id
+Ref: users.id < attendance.updated_by
+Ref: offerings.id < attendance_exports.offering_id
+Ref: users.id < attendance_exports.user_id
+Ref: users.id < attendance_history.changed_by
+Ref: users.id < audit_events.actor_id
+Ref: users.id < calendar_events.created_by
+Ref: offerings.id < calendar_events.offering_id
+Ref: sessions.id < calendar_events.session_id
+Ref: users.id < cancellation_requests.actor_id
+Ref: homework.id < cancellation_requests.replacement_id
+Ref: sessions.id - cancellation_requests.session_id
+Ref: users.id < contacts.user_id
+Ref: calendar_events.id - coursework.event_id
+Ref: stored_files.id < coursework.requirements_file_id
+Ref: users.id < credit_history.actor_id
+Ref: credit_requests.id < credit_history.request_id
+Ref: achievements.id < credit_requests.achievement_id
+Ref: hackathons.id < credit_requests.hackathon_id
+Ref: offerings.id < credit_requests.offering_id
+Ref: users.id < credit_requests.reviewed_by
+Ref: users.id < credit_requests.student_id
+Ref: users.id < debt_events.actor_id
+Ref: debts.id < debt_events.debt_id
+Ref: assessments.id < debts.assessment_id
+Ref: users.id < debts.created_by
+Ref: offerings.id < debts.offering_id
+Ref: users.id < debts.student_id
+Ref: calendar_events.id < event_progress.event_id
+Ref: users.id < event_progress.user_id
+Ref: users.id < group_curators.assigned_by
+Ref: users.id < group_curators.curator_id
+Ref: groups.id - group_curators.group_id
+Ref: users.id < hackathons.created_by
+Ref: groups.id < headman_assignments.group_id
+Ref: users.id < headman_assignments.user_id
+Ref: sessions.id < homework.session_id
+Ref: homework.id < homework_done.homework_id
+Ref: users.id < homework_done.user_id
+Ref: users.id < homework_versions.changed_by
+Ref: homework.id < homework_versions.homework_id
+Ref: users.id < login_sessions.user_id
+Ref: users.id < material_history.changed_by
+Ref: materials.id < material_history.material_id
+Ref: stored_files.id < material_version_files.file_id
+Ref: material_history.id < material_version_files.material_history_id
+Ref: offerings.id < materials.offering_id
+Ref: offerings.id < meeting_links.offering_id
+Ref: groups.id < memberships.group_id
+Ref: users.id < memberships.user_id
+Ref: users.id < notifications.recipient_id
+Ref: groups.id < offering_groups.group_id
+Ref: offerings.id < offering_groups.offering_id
+Ref: courses.id < offerings.course_id
+Ref: groups.id < offerings.group_id
+Ref: users.id < offerings.teacher_id
+Ref: users.id - project_interests.user_id
+Ref: projects.id < project_members.project_id
+Ref: project_roles.id < project_members.role_id
+Ref: users.id < project_members.user_id
+Ref: projects.id < project_roles.project_id
+Ref: users.id < projects.owner_id
+Ref: debts.id < retake_eligibility.debt_id
+Ref: retakes.id < retake_eligibility.retake_id
+Ref: debts.id < retake_registrations.debt_id
+Ref: users.id < retake_registrations.registered_by
+Ref: retakes.id < retake_registrations.retake_id
+Ref: offerings.id < retakes.offering_id
+Ref: retakes.id < retakes.reserve_of
+Ref: users.id < schedule_calendar_config.updated_by
+Ref: users.id < schedule_imports.created_by
+Ref: users.id < sessions.cancelled_by
+Ref: offerings.id < sessions.offering_id
+Ref: users.id < sessions.rescheduled_by
+Ref: materials.id < stored_files.material_id
+Ref: users.id < stored_files.owner_id
+Ref: stored_files.id < user_profiles.resume_file_id
+Ref: users.id - user_profiles.user_id
+Ref: skills.id < user_skills.skill_id
+Ref: users.id < user_skills.user_id
